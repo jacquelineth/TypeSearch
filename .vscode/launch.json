@@ -1,0 +1,79 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "TypeSearch: UI (README start:ui)",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "run",
+                "start:ui"
+            ],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "autoAttachChildProcesses": true,
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
+            "name": "TypeSearch: CLI (README start:cli)",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "run",
+                "start:cli",
+                "--",
+                "${input:rootPath}",
+                "${input:filePattern}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "autoAttachChildProcesses": true,
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        },
+        {
+            "name": "TypeSearch: CLI with Search String (README start:cli)",
+            "type": "node",
+            "request": "launch",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": [
+                "run",
+                "start:cli",
+                "--",
+                "${input:rootPath}",
+                "${input:filePattern}",
+                "${input:searchString}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "autoAttachChildProcesses": true,
+            "skipFiles": [
+                "<node_internals>/**"
+            ]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "rootPath",
+            "type": "promptString",
+            "description": "CLI <rootPath>",
+            "default": "${workspaceFolder}"
+        },
+        {
+            "id": "filePattern",
+            "type": "promptString",
+            "description": "CLI <filePattern>",
+            "default": "*.ts"
+        },
+        {
+            "id": "searchString",
+            "type": "promptString",
+            "description": "CLI [searchString]"
+        }
+    ]
+}

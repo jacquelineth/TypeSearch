@@ -1,0 +1,30 @@
+{
+  "name": "typesearch",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TypeScript migration of JavaSearch with Electron UI and CLI.",
+  "main": "dist/ui/electron/main.js",
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "npm run clean && tsc -p tsconfig.json && cpx \"src/ui/electron/*.{html,css,js}\" dist/ui/electron && cpx \"src/config/*.properties\" dist/config",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "jest --runInBand",
+    "test:watch": "jest --watch",
+    "start:ui": "npm run build && electron dist/ui/electron/main.js",
+    "start:cli": "npm run build && node dist/cli/Search.js"
+  },
+  "dependencies": {
+    "electron": "^31.0.2",
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/jszip": "^3.4.1",
+    "@types/node": "^22.10.1",
+    "cpx": "^1.5.0",
+    "jest": "^29.7.0",
+    "rimraf": "^6.0.1",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TypeSearch</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-panel">
+        <div class="row">
+          <label for="rootPath">Root Path</label>
+          <input id="rootPath" type="text" />
+          <button id="browseBtn">Browse</button>
+        </div>
+        <div class="row">
+          <label for="filePattern">File Pattern</label>
+          <input id="filePattern" type="text" placeholder="*.class" />
+          <label for="searchTerm">Search Term</label>
+          <input id="searchTerm" type="text" placeholder="optional" />
+          <button id="goBtn">Go</button>
+          <button id="stopBtn" disabled>Stop</button>
+        </div>
+        <div class="row compact">
+          <label for="renderer">Renderer</label>
+          <select id="renderer">
+            <option value="table">Table</option>
+            <option value="list">List</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="results-panel">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th>Path</th>
+              <th>Size</th>
+              <th>Compressed Size</th>
+              <th>Modified Date</th>
+              <th>Attributes</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <ul id="resultsList" class="hidden"></ul>
+      </section>
+
+      <section class="status-bar">
+        <label for="exploringField">Exploring</label>
+        <input id="exploringField" type="text" readonly />
+        <label for="matchesField">Matches</label>
+        <input id="matchesField" type="text" readonly value="0" />
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
